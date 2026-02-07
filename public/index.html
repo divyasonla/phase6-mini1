@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact List</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f9;
+        }
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            padding: 10px;
+            text-align: left;
+            border: 1px solid #ddd;
+        }
+        th {
+            background-color: #007BFF;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        .back-button {
+            display: block;
+            margin: 20px auto;
+            padding: 10px 20px;
+            background-color: #28a745;
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 4px;
+            width: fit-content;
+        }
+        .back-button:hover {
+            background-color: #1e7e34;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Contact List</h1>
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Message</th>
+                    <th>Created At</th>
+                </tr>
+            </thead>
+            <tbody id="contact-table-body">
+                <!-- Rows will be dynamically added here -->
+            </tbody>
+        </table>
+        <a href="contact-form.html" class="back-button">Back to Contact Form</a>
+    </div>
+
+    <script>
+        async function fetchContacts() {
+            const response = await fetch('http://localhost:3000/contact');
+            if (response.ok) {
+                const contacts = await response.json();
+                const tableBody = document.getElementById('contact-table-body');
+                tableBody.innerHTML = '';
+
+                contacts.forEach(contact => {
+                    const row = document.createElement('tr');
+
+                    const nameCell = document.createElement('td');
+                    nameCell.textContent = contact.name;
+                    row.appendChild(nameCell);
+
+                    const emailCell = document.createElement('td');
+                    emailCell.textContent = contact.email;
+                    row.appendChild(emailCell);
+
+                    const messageCell = document.createElement('td');
+                    messageCell.textContent = contact.message;
+                    row.appendChild(messageCell);
+
+                    const createdAtCell = document.createElement('td');
+                    createdAtCell.textContent = new Date(contact.createdAt).toLocaleString();
+                    row.appendChild(createdAtCell);
+
+                    tableBody.appendChild(row);
+                });
+            } else {
+                alert('Failed to fetch contacts.');
+            }
+        }
+
+        // Fetch contacts on page load
+        fetchContacts();
+    </script>
+</body>
+</html>
